@@ -1,35 +1,39 @@
 S2TI | PACOTE ESTÁTICO PARA aaPanel
 ====================================
 
-O pacote não publica o site. Ele contém uma página institucional única para a marca S2TI, com seções para SINDTR e Conectaí.
+O pacote inclui a página institucional da S2TI e uma página exclusiva do Conectaí em /conectai/. Ele não publica o site.
 
-ESTRUTURA
-- index.html                 Página principal a ser servida na raiz do domínio
-- assets/site.css            Estilos responsivos
-- assets/site.js             Menu móvel, ampliação das capturas e animações acessíveis
-- assets/s2ti-logo.png       Logo original enviado pela empresa
-- assets/favicon.ico         Ícone do site derivado do logo
-- assets/favicon-32.png      Ícone PNG
-- assets/apple-touch-icon.png Ícone para dispositivos Apple
-- assets/flowbuilder-demo.jpg  Captura sanitizada do FlowBuilder
-- assets/atendimentos-abertos.jpg Captura sanitizada do painel de atendimentos
-- robots.txt                 Permite rastreamento público da página
+ESTRUTURA PRINCIPAL
+- index.html                  Página S2TI servida na raiz do domínio
+- assets/site.css             Estilos responsivos da página S2TI
+- assets/site.js              Menu móvel e ampliação das capturas do S2TI
+- assets/s2ti-logo.png        Logo S2TI fornecido pela empresa
+- assets/favicon.ico          Ícone do site S2TI
+- assets/flowbuilder-demo.jpg e assets/atendimentos-abertos.jpg  Capturas sanitizadas usadas na página S2TI
+- conectai/index.html         Página exclusiva com as informações do Conectaí
+- conectai/assets/            CSS e JavaScript do build anterior do Conectaí
+- conectai/favicon.ico e imagens de produto  Arquivos locais da página Conectaí
+- robots.txt                  Permite rastreamento público
+
+LINKS
+- Na página S2TI, o botão “Conheça o Conectaí” abre /conectai/.
+- Na página S2TI, “Acessar o app” continua abrindo https://app.compraoseu.com/.
+- A página exclusiva Conectaí também mantém o botão de acesso ao app e os contatos já configurados.
+- O endereço completo ficará, por exemplo, https://s2tisolucoes.com.br/conectai/, se este for o domínio instalado para receber o pacote. A rota é relativa, então não grava o domínio no código.
 
 INSTALAÇÃO NO aaPanel
-1. Faça backup da pasta atual do site antes de substituir arquivos.
+1. Faça backup do conteúdo atual da pasta pública antes de substituir ou adicionar arquivos.
 2. Extraia o ZIP no computador.
-3. Envie o CONTEÚDO desta pasta para o document root do domínio (index.html deve ficar diretamente na raiz, não dentro de uma pasta extra).
-4. Ative HTTPS/SSL no aaPanel e teste a página no domínio antes de remover o backup.
-5. O clique no logo S2TI leva ao início desta página. O menu leva às seções SINDTR e Conectaí. “Acessar o app” abre https://app.compraoseu.com/.
+3. Envie o conteúdo da pasta s2ti-aapanel para o document root do domínio. Não envie somente index.html e não deixe uma pasta extra s2ti-aapanel dentro do document root.
+4. Confirme que index.html, assets/, conectai/ e robots.txt estão juntos no document root. Dentro de conectai/ devem ficar index.html, assets/, favicon.ico, flowbuilder-demo.jpg e atendimentos-abertos.jpg.
+5. Ative HTTPS/SSL e abra a página principal. Teste “Conheça o Conectaí” e “Acessar o app”. O botão de conhecer deve abrir /conectai/; o app deve abrir o endereço acima.
+6. Para atualizar o Conectaí no futuro, preserve a pasta conectai/ inteira e envie todos os arquivos nela contidos.
 
 DOMÍNIO, INDEXAÇÃO E COMPARTILHAMENTO
-O domínio final ainda precisa ser confirmado. Por isso, esta versão não inventa canonical, og:url, endereço de sitemap.xml ou imagem social absoluta. Depois de escolher o domínio, configure esses metadados com a URL real e adicione sitemap.xml. O robots.txt já permite rastreamento.
-
-REDIRECIONAMENTO DO SITE ANTIGO
-Este pacote configura apenas a raiz do novo domínio institucional. Se o domínio antigo do Conectaí precisar redirecionar para a nova página, configure um redirecionamento 301 separado no aaPanel após confirmar os domínios de origem e destino. Não há redirecionamento automático embutido no HTML.
+Canonical, og:url, sitemap.xml e imagem social absoluta não foram inventados porque o domínio final não foi confirmado. Após confirmar o domínio, configure esses metadados com as URLs reais. O robots.txt permite rastreamento.
 
 SEGURANÇA E PRIVACIDADE
-A página é estática: não contém formulário, área de login, banco de dados, cookies de rastreamento ou bibliotecas externas. Os links externos abrem com proteção noopener/noreferrer. Mantenha HTTPS ativo, desative listagem de diretórios e configure cabeçalhos HTTP de segurança no aaPanel conforme o servidor (Nginx ou Apache). As capturas do Conectaí estão incluídas como arquivos locais e tiveram informações pessoais ocultadas.
+As páginas são estáticas. Não há formulário de envio, login, banco de dados ou cookies de rastreamento. As capturas locais tiveram informações pessoais ocultadas. Mantenha HTTPS ativo, desative listagem de diretórios e use permissões usuais de leitura (arquivos 644, pastas 755; não use 777).
 
-OBSERVAÇÕES DE CONTEÚDO
-Alguns tutoriais do SINDTR são publicações antigas. A página avisa o visitante para confirmar com a equipe se o procedimento corresponde à versão atual do sistema. Recursos e integrações aparecem condicionados à versão/configuração.
+OBSERVAÇÕES
+Recursos, canais e integrações do Conectaí podem depender da versão e da configuração da conta. Os tutoriais do SINDTR podem ser antigos; confirme com a equipe se os procedimentos ainda correspondem à versão em uso.
